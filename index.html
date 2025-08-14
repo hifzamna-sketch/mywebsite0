@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css">
+</head>
+
+<body>
+    <div class="srch col-12 col-md-6 mx-auto text-center p-4">
+        <h4 class="text-dark mb-3">Check Your Grade</h4>
+        <input type="number" id="totalMarks" class="form-control w-50 mx-auto mb-3" placeholder="Total Marks">
+        <input type="number" id="obtainedMarks" class="form-control w-50 mx-auto mb-3" placeholder="Obtained Marks">
+
+        <button onclick="checkGrade()" class="btn btn-dark rounded-pill px-4 py-2 mb-3">
+            Search Result
+        </button>
+
+        <!-- Result Card -->
+        <div id="resultBox" class="card text-white shadow-lg border-0" style="display:none;">
+            <div class="card-body">
+                <h5 class="card-title">Your Result</h5>
+                <p id="resultText" class="card-text fs-5 mb-0"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function checkGrade() {
+            let total = parseFloat(document.getElementById("totalMarks").value);
+            let obtained = parseFloat(document.getElementById("obtainedMarks").value);
+            let resultBox = document.getElementById("resultBox");
+            let resultText = document.getElementById("resultText");
+
+            if (isNaN(total) || isNaN(obtained) || total <= 0) {
+                resultText.textContent = "Please enter valid marks!";
+                resultBox.className = "card text-white bg-danger shadow-lg border-0";
+                resultBox.style.display = "block";
+                return;
+            }
+
+            let percentage = (obtained / total) * 100;
+            let grade = "";
+            let bgClass = "";
+
+            if (percentage >= 90) {
+                grade = "A+";
+                bgClass = "bg-success";
+            } else if (percentage >= 75) {
+                grade = "A";
+                bgClass = "bg-primary";
+            } else if (percentage >= 65) {
+                grade = "B";
+                bgClass = "bg-info";
+            } else if (percentage >= 55) {
+                grade = "C";
+                bgClass = "bg-warning text-dark";
+            } else if (percentage >= 45) {
+                grade = "D";
+                bgClass = "bg-secondary";
+            } else {
+                grade = "F";
+                bgClass = "bg-danger";
+            }
+
+            resultText.textContent = `Percentage: ${percentage.toFixed(2)}% | Grade: ${grade}`;
+            resultBox.className = `card text-white ${bgClass} shadow-lg border-0`;
+            resultBox.style.display = "block";
+        }
+    </script>
+
+</body>
+
+</html>
